@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Betplay Arena — Experiencia Digital de Apuestas Deportivas</title>
+  <style>
+    :root {
+      /* =====================================================================
+         PALETA DE COLOR — REGLA 60-30-10
+         ===================================================================== */
+      /* 60 % Dominante: Gris claro */
+      --bg-dominant: #F2F4F7;
+      --surface-card: #FFFFFF;
+      --surface-subtle: #E8ECF2;
+      --surface-hover: #E1E6EE;
+
+      /* 30 % Secundario: Azul marino */
+      --navy-primary: #1B365D;
+      --navy-dark: #122540;
+      --navy-muted: #465B78;
+      --navy-tint: rgba(27, 54, 93, 0.07);
+      --border-subtle: rgba(27, 54, 93, 0.16);
+      --border-strong: rgba(27, 54, 93, 0.34);
+
+      /* 10 % Acento: Naranja (con contraste accesible WCAG AA >= 4.5:1) */
+      --orange-accent: #D95300;
+      --orange-deep: #B84400;
+      --orange-vibrant: #F26419;
+      --orange-tint: rgba(217, 83, 0, 0.09);
+      --orange-border: rgba(217, 83, 0, 0.35);
+
+      /* Estados semánticos accesibles */
+      --text-primary: #132238;
+      --text-secondary: #43556C;
+      --success-bg: #E7F5EE;
+      --success-text: #135E3D;
+      --success-border: #8ACBB0;
+      --warning-bg: #FFF3E8;
+      --warning-text: #8F3600;
+      --warning-border: #F2A36B;
+
+      /* Geometría y tipografía */
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 2px 6px rgba(27, 54, 93, 0.06);
+      --transition: 160ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-dominant);
+      color: var(--text-primary);
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Accesibilidad: enlace de salto rápido */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0.75rem;
+      z-index: 1000;
+      background-color: var(--navy-primary);
+      color: #FFFFFF;
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 0.75rem;
+      outline: 3px solid var(--orange-accent);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--orange-accent);
+      outline-offset: 2px;
+    }
+
+    /* Contenedor principal */
+    .app-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 2.5rem;
+    }
+
+    /* =====================================================================
+       BARRA SUPERIOR Y NAVEGACIÓN DE SEGMENTOS (30% Azul marino + 10% Naranja)
+       ===================================================================== */
+    .topbar {
+      background-color: var(--navy-primary);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 0.85rem 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: #FFFFFF;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background-color: var(--orange-accent);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: rgba(255, 255, 255, 0.08);
+      padding: 0.3rem;
+      border-radius: var(--radius-md);
+    }
+
+    .nav-tab {
+      appearance: none;
+      background: transparent;
+      border: 1.5px solid transparent;
+      color: rgba(255, 255, 255, 0.88);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.5rem 1.15rem;
+      min-height: 42px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .nav-tab:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .nav-tab[aria-selected="true"] {
+      background-color: var(--orange-accent);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Encabezado de pantalla */
+    .screen-header {
+      margin-top: 1.45rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid var(--navy-primary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .screen-header h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      color: var(--navy-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .segment-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .screen-panel {
+      display: none;
+    }
+
+    .screen-panel.is-active {
+      display: block;
+      animation: fadeSlide 160ms var(--transition);
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =====================================================================
+       DISTRIBUCIÓN DE 2 COLUMNAS FIEL A LOS TRES WIREFRAMES
+       ===================================================================== */
+    .wireframe-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .wireframe-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Tarjetas estructurales */
+    .card {
+      background-color: var(--surface-card);
+      border: 1.5px solid var(--border-subtle);
+      border-top: 4px solid var(--navy-primary);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card--ai {
+      border-top-color: var(--orange-accent);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--navy-primary);
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+    }
+
+    /* Sub-sección IA dentro de una tarjeta */
+    .ai-subsection {
+      margin-top: 1.15rem;
+      padding-top: 1.05rem;
+      border-top: 1.5px dashed var(--border-strong);
+    }
+
+    .ai-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .ai-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background-color: var(--orange-tint);
+      color: var(--orange-deep);
+      border: 1px solid var(--orange-border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* =====================================================================
+       FORMULARIOS, SELECTORES Y CONTROLES INTERACTIVOS
+       ===================================================================== */
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .field-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy-muted);
+    }
+
+    .input-control,
+    .select-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background-color: var(--bg-dominant);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+    }
+
+    .select-control {
+      appearance: none;
+      padding-right: 2.2rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%231B365D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.7rem center;
+      background-size: 15px 15px;
+      cursor: pointer;
+    }
+
+    .input-control:hover,
+    .select-control:hover {
+      border-color: var(--navy-primary);
+      background-color: var(--surface-card);
+    }
+
+    .input-control:focus,
+    .select-control:focus {
+      background-color: var(--surface-card);
+      border-color: var(--orange-accent);
+      box-shadow: 0 0 0 3px rgba(217, 83, 0, 0.16);
+      outline: none;
+    }
+
+    /* Botones (10% Naranja acento, 30% Azul marino secundario, Neutro) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.65rem;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.55rem 1.05rem;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform 90ms ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* 10 % Naranja acento */
+    .btn-accent {
+      background-color: var(--orange-accent);
+      color: #FFFFFF;
+      border-color: var(--orange-accent);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background-color: var(--orange-deep);
+      border-color: var(--orange-deep);
+    }
+
+    /* 30 % Azul marino */
+    .btn-navy {
+      background-color: var(--navy-primary);
+      color: #FFFFFF;
+      border-color: var(--navy-primary);
+    }
+
+    .btn-navy:hover:not(:disabled) {
+      background-color: var(--navy-dark);
+      border-color: var(--navy-dark);
+    }
+
+    /* Contorno limpio */
+    .btn-outline {
+      background-color: var(--bg-dominant);
+      color: var(--navy-primary);
+      border-color: var(--navy-primary);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--surface-subtle);
+    }
+
+    /* =====================================================================
+       ELEMENTOS ESPECÍFICOS DE PANTALLA 1 (PRINCIPIANTE)
+       ===================================================================== */
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .event-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.68rem 0.9rem;
+      min-height: 46px;
+      background-color: var(--bg-dominant);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .event-item:hover {
+      border-color: var(--navy-primary);
+      background-color: var(--surface-card);
+    }
+
+    .event-item.is-selected {
+      border-color: var(--orange-accent);
+      background-color: var(--orange-tint);
+      color: var(--navy-primary);
+    }
+
+    .event-quota {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    /* Acordeones (Consultar condiciones y Glosario) */
+    .accordion-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      background-color: var(--bg-dominant);
+      color: var(--navy-primary);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .accordion-btn:hover {
+      background-color: var(--surface-subtle);
+      border-color: var(--navy-primary);
+    }
+
+    .accordion-chevron {
+      transition: transform var(--transition);
+      color: var(--orange-accent);
+      flex-shrink: 0;
+    }
+
+    .accordion-btn[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      background-color: var(--bg-dominant);
+      border-left: 3px solid var(--orange-accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 0.7rem 0.9rem;
+      margin-top: 0.45rem;
+      font-size: 0.91rem;
+      color: var(--text-primary);
+    }
+
+    .accordion-panel[hidden] {
+      display: none;
+    }
+
+    .glossary-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    /* =====================================================================
+       ELEMENTOS ESPECÍFICOS DE PANTALLA 2 (ANALÍTICO)
+       ===================================================================== */
+    .team-compare-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .vs-badge {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--orange-deep);
+      background-color: var(--orange-tint);
+      border: 1px solid var(--orange-border);
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .chart-section-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      margin: 0 0 0.65rem;
+    }
+
+    .chart-box {
+      background-color: var(--bg-dominant);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 0.85rem 0.75rem;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+
+    .bar-groups {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      align-items: end;
+      border-bottom: 2px solid var(--navy-primary);
+      padding-bottom: 0.45rem;
+      min-height: 145px;
+    }
+
+    .bar-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .bar-pair {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.45rem;
+      height: 120px;
+      width: 100%;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      width: 28px;
+    }
+
+    .bar-val {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 4px 4px 0 0;
+      transition: height 260ms var(--transition);
+      min-height: 6px;
+    }
+
+    .bar-fill--a {
+      background-color: var(--navy-primary);
+    }
+
+    .bar-fill--b {
+      background-color: var(--orange-accent);
+    }
+
+    .bar-axis-labels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      text-align: center;
+      margin-top: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+    }
+
+    /* Revisión de combinadas */
+    .combo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .combo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.6rem 0.85rem;
+      background-color: var(--bg-dominant);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .combo-remove-btn {
+      appearance: none;
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-strong);
+      color: var(--navy-primary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      min-height: 34px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .combo-remove-btn:hover {
+      background-color: var(--orange-tint);
+      border-color: var(--orange-accent);
+      color: var(--orange-deep);
+    }
+
+    .combo-summary-bar {
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.85rem;
+      background-color: var(--navy-tint);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+    }
+
+    /* Enlaces de control del Asistente Estadístico */
+    .control-links-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .text-action-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 0.3rem 0.15rem;
+      min-height: 36px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color var(--transition);
+    }
+
+    .text-action-btn:hover {
+      color: var(--orange-deep);
+    }
+
+    /* Historial de resultados */
+    .metrics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .metric-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.48rem 0.75rem;
+      background-color: var(--bg-dominant);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+    }
+
+    .metric-row--net {
+      background-color: var(--navy-tint);
+      font-weight: 700;
+      color: var(--navy-primary);
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      margin-top: 0.75rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 0.55rem 0.7rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .data-table thead th {
+      background-color: var(--navy-primary);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =====================================================================
+       ELEMENTOS ESPECÍFICOS DE PANTALLA 3 (MI CUENTA / MÓVIL)
+       ===================================================================== */
+    .balance-display {
+      padding: 0.85rem 1rem;
+      background-color: var(--bg-dominant);
+      border-left: 4px solid var(--orange-accent);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.85rem;
+    }
+
+    .balance-caption {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .balance-amount {
+      display: block;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--navy-primary);
+      letter-spacing: -0.02em;
+      margin-top: 0.15rem;
+    }
+
+    .radio-check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .option-toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      min-height: 44px;
+      background-color: var(--bg-dominant);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .option-toggle-label:hover {
+      border-color: var(--navy-primary);
+      background-color: var(--surface-card);
+    }
+
+    .option-toggle-label input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--orange-accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .preventive-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0.65rem 0 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .preventive-bullets li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .bullet-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--orange-accent);
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       RETROALIMENTACIÓN DEL SISTEMA Y DIÁLOGOS DE CONFIRMACIÓN (HCI)
+       ===================================================================== */
+    .feedback-box {
+      margin-top: 0.8rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .feedback-box.is-alert {
+      background-color: var(--warning-bg);
+      color: var(--warning-text);
+      border-color: var(--warning-border);
+    }
+
+    .feedback-box.is-info {
+      background-color: var(--navy-tint);
+      color: var(--navy-primary);
+      border-color: var(--border-strong);
+    }
+
+    .feedback-box[hidden] {
+      display: none;
+    }
+
+    .confirm-drawer {
+      margin-top: 0.8rem;
+      padding: 0.85rem 0.95rem;
+      background-color: var(--warning-bg);
+      border: 1.5px solid var(--warning-border);
+      border-radius: var(--radius-sm);
+      color: var(--warning-text);
+      font-size: 0.92rem;
+    }
+
+    .confirm-drawer[hidden] {
+      display: none;
+    }
+
+    /* =====================================================================
+       BARRAS INFERIORES DE NAVEGACIÓN / AYUDA (FIELES A WIREFRAMES 1 Y 3)
+       ===================================================================== */
+    .screen-footer-bar {
+      margin-top: 1.35rem;
+      background-color: var(--surface-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .footer-link-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 0.35rem 0.5rem;
+      min-height: 40px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .footer-link-btn:hover {
+      background-color: var(--navy-tint);
+      color: var(--orange-deep);
+    }
+
+    .footer-sep {
+      color: var(--orange-accent);
+      font-weight: 800;
+      user-select: none;
+    }
+
+    .footer-info-drawer {
+      margin-top: 0.75rem;
+      padding: 0.85rem 1.1rem;
+      background-color: var(--surface-card);
+      border: 1.5px solid var(--navy-primary);
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .footer-info-drawer[hidden] {
+      display: none;
+    }
+
+    /* =====================================================================
+       RESPONSIVIDAD PARA COMPUTADORAS, TABLETS Y CELULARES
+       ===================================================================== */
+    @media (max-width: 900px) {
+      .wireframe-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-container {
+        padding: 0.85rem 0.85rem 2rem;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.85rem 1rem;
+      }
+
+      .nav-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .nav-tab {
+        padding: 0.5rem 0.35rem;
+        font-size: 0.88rem;
+        text-align: center;
+      }
+
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .btn-row {
+        flex-direction: column;
+      }
+
+      .btn-row .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <div class="app-container">
+    <!-- Cabecera y Navegación Principal -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18"></path>
+            <path d="M3 12h18"></path>
+          </svg>
+        </span>
+        <span>Betplay Arena</span>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Segmentos de usuario">
+        <button
+          type="button"
+          class="nav-tab"
+          id="tab-principiante"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-principiante"
+          data-screen="principiante"
+        >
+          Principiante
+        </button>
+        <button
+          type="button"
+          class="nav-tab"
+          id="tab-analitico"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-analitico"
+          data-screen="analitico"
+        >
+          Analítico
+        </button>
+        <button
+          type="button"
+          class="nav-tab"
+          id="tab-micuenta"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-micuenta"
+          data-screen="micuenta"
+        >
+          Mi cuenta
+        </button>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- =====================================================================
+           PANTALLA 1: USUARIOS PRINCIPIANTES — Explora los eventos deportivos
+           ===================================================================== -->
+      <section
+        id="panel-principiante"
+        class="screen-panel is-active"
+        role="tabpanel"
+        aria-labelledby="tab-principiante"
+      >
+        <div class="screen-header">
+          <h1>Explora los eventos deportivos</h1>
+          <span class="segment-pill">Usuarios principiantes</span>
+        </div>
+
+        <div class="wireframe-grid">
+          <!-- Columna Izquierda: Bloques 1 y 2 -->
+          <div class="wireframe-col">
+            <!-- Bloque 1: Buscar eventos -->
+            <article class="card" aria-labelledby="p1-b1-title">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <span class="step-badge" aria-hidden="true">1</span>
+                  <h2 class="card-title" id="p1-b1-title">Buscar eventos</h2>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="p1-search-input">Buscar por equipo o encuentro</label>
+                <input
+                  type="search"
+                  id="p1-search-input"
+                  class="input-control"
+                  placeholder="Buscar equipo o partido..."
+                />
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group" style="margin-bottom: 0;">
+                  <label class="field-label" for="p1-sport-select">Deporte</label>
+                  <select id="p1-sport-select" class="select-control">
+                    <option value="Todos" selected>Deporte</option>
+                    <option value="Fútbol">Fútbol</option>
+                    <option value="Baloncesto">Baloncesto</option>
+                    <option value="Tenis">Tenis</option>
+                  </select>
+                </div>
+
+                <div class="field-group" style="margin-bottom: 0;">
+                  <label class="field-label" for="p1-date-select">Fecha</label>
+                  <select id="p1-date-select" class="select-control">
+                    <option value="Todas" selected>Fecha</option>
+                    <option value="Hoy">Hoy</option>
+                    <option value="Mañana">Mañana</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="p1-event-list" class="event-list" role="listbox" aria-label="Eventos disponibles">
+                <button
+                  type="button"
+                  class="event-item is-selected"
+                  role="option"
+                  aria-selected="true"
+                  data-event-id="ev-1"
+                >
+                  <span>Equipo A vs Equipo B · 20:00</span>
+                  <span class="event-quota">Cuota 1.85</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Bloque 2: Revisión de operación -->
+            <article class="card" aria-labelledby="p1-b2-title">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <span class="step-badge" aria-hidden="true">2</span>
+                  <h2 class="card-title" id="p1-b2-title">Revisión de operación</h2>
+                </div>
+              </div>
+
+              <p style="margin: 0 0 0.75rem; font-size: 0.94rem; color: var(--text-secondary);">
+                Evento y condiciones seleccionados: <strong id="p1-selected-event-label" style="color: var(--navy-primary);">Equipo A vs Equipo B · 20:00</strong>
+              </p>
+
+              <button
+                type="button"
+                id="p1-conditions-toggle"
+                class="accordion-btn"
+                aria-expanded="false"
+                aria-controls="p1-conditions-panel"
+              >
+                <span>Consultar condiciones</span>
+                <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <div id="p1-conditions-panel" class="accordion-panel" hidden>
+                <p style="margin: 0 0 0.35rem; font-weight: 700; color: var(--navy-primary);">Condiciones explicadas en lenguaje claro:</p>
+                <ul id="p1-conditions-list" style="margin: 0; padding-left: 1.15rem;">
+                  <li>Mercado: Resultado final (90 minutos reglamentarios).</li>
+                  <li>Cuota fija: 1.85 (por cada S/ 10 recibes S/ 18.50 si aciertas).</li>
+                  <li>Monto de referencia: S/ 10 · Sin cargos adicionales.</li>
+                </ul>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" id="p1-review-btn" class="btn btn-accent">Revisar datos</button>
+                <button type="button" id="p1-cancel-btn" class="btn btn-outline">Cancelar</button>
+              </div>
+
+              <!-- Confirmación explícita para evitar envíos duplicados -->
+              <div id="p1-confirm-drawer" class="confirm-drawer" hidden>
+                <p id="p1-confirm-text" style="margin: 0 0 0.65rem; font-weight: 600;"></p>
+                <div class="btn-row" style="margin-top: 0;">
+                  <button type="button" id="p1-final-confirm-btn" class="btn btn-navy">Confirmar registro único</button>
+                  <button type="button" id="p1-close-drawer-btn" class="btn btn-outline">Volver a editar</button>
+                </div>
+              </div>
+
+              <div id="p1-op-feedback" class="feedback-box" role="status" aria-live="polite" hidden></div>
+            </article>
+          </div>
+
+          <!-- Columna Derecha: Bloque 3 Glosario + Asistente educativo IA -->
+          <div class="wireframe-col">
+            <article class="card card--ai" aria-labelledby="p1-b3-title">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <span class="step-badge" aria-hidden="true">3</span>
+                  <h2 class="card-title" id="p1-b3-title">Glosario</h2>
+                </div>
+              </div>
+
+              <div class="glossary-stack">
+                <div>
+                  <button
+                    type="button"
+                    class="accordion-btn glossary-trigger"
+                    aria-expanded="false"
+                    aria-controls="gloss-1"
+                  >
+                    <span>¿Qué es una cuota?</span>
+                    <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  <div id="gloss-1" class="accordion-panel" hidden>
+                    Es el número que multiplica tu monto si se cumple el resultado elegido. Por ejemplo, una cuota de 1.85 multiplica S/ 10 por 1.85 (S/ 18.50 en total).
+                  </div>
+                </div>
+
+                <div>
+                  <button
+                    type="button"
+                    class="accordion-btn glossary-trigger"
+                    aria-expanded="false"
+                    aria-controls="gloss-2"
+                  >
+                    <span>¿Qué es un mercado deportivo?</span>
+                    <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  <div id="gloss-2" class="accordion-panel" hidden>
+                    Es el tipo de pronóstico disponible dentro de un partido, como ganador del encuentro, total de goles o ambos equipos anotan.
+                  </div>
+                </div>
+
+                <div>
+                  <button
+                    type="button"
+                    class="accordion-btn glossary-trigger"
+                    aria-expanded="false"
+                    aria-controls="gloss-3"
+                  >
+                    <span>¿Qué es un hándicap?</span>
+                    <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  <div id="gloss-3" class="accordion-panel" hidden>
+                    Es una ventaja o desventaja ficticia de goles o puntos asignada antes del inicio para equilibrar la diferencia entre dos equipos.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-sección: Asistente educativo IA -->
+              <div class="ai-subsection">
+                <div class="ai-header-row">
+                  <h3 class="ai-title">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#D95300" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"></path>
+                      <line x1="9" y1="21" x2="15" y2="21"></line>
+                    </svg>
+                    <span>Asistente educativo IA</span>
+                  </h3>
+                  <span class="ai-badge">Simulación de IA</span>
+                </div>
+
+                <div id="p1-ai-body">
+                  <div class="field-group">
+                    <label class="field-label" for="p1-ai-input">Escribe tu consulta</label>
+                    <input
+                      type="text"
+                      id="p1-ai-input"
+                      class="input-control"
+                      placeholder="Escribe tu consulta"
+                    />
+                  </div>
+                </div>
+
+                <div class="btn-row">
+                  <button type="button" id="p1-ai-ask-btn" class="btn btn-navy">Consultar</button>
+                  <button type="button" id="p1-ai-toggle-btn" class="btn btn-outline" aria-pressed="false">Desactivar</button>
+                </div>
+
+                <div id="p1-ai-response" class="feedback-box is-info" role="status" aria-live="polite" hidden></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Barra inferior Pantalla 1 -->
+        <footer class="screen-footer-bar" aria-label="Enlaces de soporte y juego responsable">
+          <button type="button" class="footer-link-btn" data-p1-footer="responsable">Juego responsable</button>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <button type="button" class="footer-link-btn" data-p1-footer="limites">Límites</button>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <button type="button" class="footer-link-btn" data-p1-footer="ayuda">Ayuda</button>
+        </footer>
+        <div id="p1-footer-drawer" class="footer-info-drawer" role="region" aria-live="polite" hidden></div>
+      </section>
+
+      <!-- =====================================================================
+           PANTALLA 2: USUARIOS EXPERIMENTADOS — Estadísticas y resultados
+           ===================================================================== -->
+      <section
+        id="panel-analitico"
+        class="screen-panel"
+        role="tabpanel"
+        aria-labelledby="tab-analitico"
+        hidden
+      >
+        <div class="screen-header">
+          <h1>Estadísticas y resultados</h1>
+          <span class="segment-pill">Usuarios experimentados</span>
+        </div>
+
+        <div class="wireframe-grid">
+          <!-- Columna Izquierda: Bloques 1 y 2 -->
+          <div class="wireframe-col">
+            <!-- Bloque 1: Comparador deportivo -->
+            <article class="card" aria-labelledby="p2-b1-title">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <span class="step-badge" aria-hidden="true">1</span>
+                  <h2 class="card-title" id="p2-b1-title">Comparador deportivo</h2>
+                </div>
+              </div>
+
+              <div class="team-compare-header">
+                <div>
+                  <label class="field-label" for="p2-team-a" style="display: block; margin-bottom: 0.25rem;">Primer equipo</label>
+                  <select id="p2-team-a" class="select-control">
+                    <option value="Equipo A" selected>Equipo A</option>
+                    <option value="Club Norte">Club Norte</option>
+                    <option value="Atlético Sur">Atlético Sur</option>
+                  </select>
+                </div>
+
+                <span class="vs-badge" aria-hidden="true">VS</span>
+
+                <div>
+                  <label class="field-label" for="p2-team-b" style="display: block; margin-bottom: 0.25rem;">Segundo equipo</label>
+                  <select id="p2-team-b" class="select-control">
+                    <option value="Equipo B" selected>Equipo B</option>
+                    <option value="Deportivo Este">Deportivo Este</option>
+                    <option value="Real Oeste">Real Oeste</option>
+                  </select>
+                </div>
+              </div>
+
+              <p class="chart-section-label">Rendimiento histórico</p>
+
+              <div class="chart-box" role="img" aria-label="Gráfico comparativo de rendimiento histórico: Victorias, Empates y Derrotas entre ambos equipos">
+                <div class="chart-legend">
+                  <span><i class="legend-dot" style="background-color: var(--navy-primary);"></i><span id="p2-legend-a">Equipo A</span></span>
+                  <span><i class="legend-dot" style="background-color: var(--orange-accent);"></i><span id="p2-legend-b">Equipo B</span></span>
+                </div>
+
+                <div class="bar-groups">
+                  <!-- Victorias -->
+                  <div class="bar-group">
+                    <div class="bar-pair">
+                      <div class="bar-col">
+                        <span class="bar-val" id="val-win-a">14</span>
+                        <div class="bar-fill bar-fill--a" id="bar-win-a" style="height: 70%;"></div>
+                      </div>
+                      <div class="bar-col">
+                        <span class="bar-val" id="val-win-b">11</span>
+                        <div class="bar-fill bar-fill--b" id="bar-win-b" style="height: 55%;"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Empates -->
+                  <div class="bar-group">
+                    <div class="bar-pair">
+                      <div class="bar-col">
+                        <span class="bar-val" id="val-draw-a">6</span>
+                        <div class="bar-fill bar-fill--a" id="bar-draw-a" style="height: 30%;"></div>
+                      </div>
+                      <div class="bar-col">
+                        <span class="bar-val" id="val-draw-b">8</span>
+                        <div class="bar-fill bar-fill--b" id="bar-draw-b" style="height: 40%;"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Derrotas -->
+                  <div class="bar-group">
+                    <div class="bar-pair">
+                      <div class="bar-col">
+                        <span class="bar-val" id="val-loss-a">4</span>
+                        <div class="bar-fill bar-fill--a" id="bar-loss-a" style="height: 20%;"></div>
+                      </div>
+                      <div class="bar-col">
+                        <span class="bar-val" id="val-loss-b">5</span>
+                        <div class="bar-fill bar-fill--b" id="bar-loss-b" style="height: 25%;"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bar-axis-labels">
+                  <span>Victorias</span>
+                  <span>Empates</span>
+                  <span>Derrotas</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Bloque 2: Revisión de combinadas -->
+            <article class="card" aria-labelledby="p2-b2-title">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <span class="step-badge" aria-hidden="true">2</span>
+                  <h2 class="card-title" id="p2-b2-title">Revisión de combinadas</h2>
+                </div>
+              </div>
+
+              <div id="p2-combo-list" class="combo-list">
+                <div class="combo-row" data-combo-id="sel-1" data-odd="1.85">
+                  <span>Selección 1 · Equipo A gana (1.85)</span>
+                  <button type="button" class="combo-remove-btn" data-remove="sel-1">Quitar</button>
+                </div>
+
+                <div class="combo-row" data-combo-id="sel-2" data-odd="1.60">
+                  <span>Selección 2 · Más de 1.5 goles (1.60)</span>
+                  <button type="button" class="combo-remove-btn" data-remove="sel-2">Quitar</button>
+                </div>
+              </div>
+
+              <div class="combo-summary-bar">
+                <span id="p2-combo-total">Cuota total combinada: 2.96</span>
+                <button type="button" id="p2-combo-restore-btn" class="text-action-btn" style="min-height: auto; padding: 0;" hidden>
+                  Restaurar selecciones
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Columna Derecha: Bloques 3 y 4 -->
+          <div class="wireframe-col">
+            <!-- Bloque 3: Asistente estadístico (IA) -->
+            <article class="card card--ai" aria-labelledby="p2-b3-title">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <span class="step-badge" aria-hidden="true">3</span>
+                  <h2 class="card-title" id="p2-b3-title">Asistente estadístico</h2>
+                </div>
+                <span class="ai-badge">Simulación de IA</span>
+              </div>
+
+              <button type="button" id="p2-ai-consult-btn" class="btn btn-accent btn-block">
+                Consultar rendimiento
+              </button>
+
+              <div class="control-links-stack">
+                <button type="button" id="p2-raw-data-btn" class="text-action-btn" aria-expanded="false" aria-controls="p2-raw-data-box">
+                  Ver datos originales
+                </button>
+                <button type="button" id="p2-ai-disable-btn" class="text-action-btn" aria-pressed="false">
+                  Desactivar asistente
+                </button>
+              </div>
+
+              <div id="p2-ai-summary-box" class="feedback-box is-info" role="status" aria-live="polite" hidden></div>
+
+              <div id="p2-raw-data-box" class="data-table-wrap" hidden>
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Métrica (24 partidos)</th>
+                      <th scope="col" id="p2-raw-th-a">Equipo A</th>
+                      <th scope="col" id="p2-raw-th-b">Equipo B</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Victorias</td>
+                      <td id="p2-raw-win-a">14 (58.3%)</td>
+                      <td id="p2-raw-win-b">11 (45.8%)</td>
+                    </tr>
+                    <tr>
+                      <td>Empates</td>
+                      <td id="p2-raw-draw-a">6 (25.0%)</td>
+                      <td id="p2-raw-draw-b">8 (33.3%)</td>
+                    </tr>
+                    <tr>
+                      <td>Derrotas</td>
+                      <td id="p2-raw-loss-a">4 (16.7%)</td>
+                      <td id="p2-raw-loss-b">5 (20.8%)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- Bloque 4: Historial de resultados -->
+            <article class="card" aria-labelledby="p2-b4-title">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <span class="step-badge" aria-hidden="true">4</span>
+                  <h2 class="card-title" id="p2-b4-title">Historial de resultados</h2>
+                </div>
+              </div>
+
+              <div class="metrics-list">
+                <div class="metric-row">
+                  <span>Total depositado</span>
+                  <strong>S/ 100</strong>
+                </div>
+                <div class="metric-row">
+                  <span>Retornos</span>
+                  <strong>S/ 40</strong>
+                </div>
+                <div class="metric-row metric-row--net">
+                  <span>Resultado neto</span>
+                  <strong>S/ -60</strong>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                id="p2-history-btn"
+                class="btn btn-navy btn-block"
+                aria-expanded="false"
+                aria-controls="p2-history-panel"
+              >
+                Consultar historial
+              </button>
+
+              <div id="p2-history-panel" class="data-table-wrap" hidden>
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Fecha</th>
+                      <th scope="col">Operación</th>
+                      <th scope="col">Monto</th>
+                      <th scope="col">Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>08 dic.</td>
+                      <td>Combinada 2 selecciones</td>
+                      <td>S/ 25</td>
+                      <td>Retorno S/ 40</td>
+                    </tr>
+                    <tr>
+                      <td>04 dic.</td>
+                      <td>Equipo A vs Club Norte</td>
+                      <td>S/ 40</td>
+                      <td>Finalizada</td>
+                    </tr>
+                    <tr>
+                      <td>01 dic.</td>
+                      <td>Depósito inicial</td>
+                      <td>S/ 100</td>
+                      <td>Acreditado</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PANTALLA 3: USUARIOS MÓVILES — Controla tu cuenta
+           ===================================================================== -->
+      <section
+        id="panel-micuenta"
+        class="screen-panel"
+        role="tabpanel"
+        aria-labelledby="tab-micuenta"
+        hidden
+      >
+        <div class="screen-header">
+          <h1>Controla tu cuenta</h1>
+          <span class="segment-pill">Usuarios móviles</span>
+        </div>
+
+        <div class="wireframe-grid">
+          <!-- Columna Izquierda: Bloques 1 y 2 -->
+          <div class="wireframe-col">
+            <!-- Bloque 1: Saldo y movimientos -->
+            <article class="card" aria-labelledby="p3-b1-title">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <span class="step-badge" aria-hidden="true">1</span>
+                  <h2 class="card-title" id="p3-b1-title">Saldo y movimientos</h2>
+                </div>
+              </div>
+
+              <div class="balance-display">
+                <span class="balance-caption">Saldo disponible</span>
+                <span class="balance-amount">S/ 150</span>
+              </div>
+
+              <button
+                type="button"
+                id="p3-movements-btn"
+                class="btn btn-navy btn-block"
+                aria-expanded="false"
+                aria-controls="p3-movements-panel"
+              >
+                Ver movimientos
+              </button>
+
+              <div id="p3-movements-panel" class="data-table-wrap" hidden>
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Detalle</th>
+                      <th scope="col">Fecha</th>
+                      <th scope="col">Importe</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Retorno acreditado</td>
+                      <td>08 dic.</td>
+                      <td>+ S/ 40</td>
+                    </tr>
+                    <tr>
+                      <td>Operación deportiva</td>
+                      <td>08 dic.</td>
+                      <td>- S/ 25</td>
+                    </tr>
+                    <tr>
+                      <td>Recarga de saldo</td>
+                      <td>05 dic.</td>
+                      <td>+ S/ 135</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- Bloque 2: Notificaciones -->
+            <article class="card" aria-labelledby="p3-b2-title">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <span class="step-badge" aria-hidden="true">2</span>
+                  <h2 class="card-title" id="p3-b2-title">Notificaciones</h2>
+                </div>
+              </div>
+
+              <div class="radio-check-list" role="group" aria-label="Preferencias de notificaciones">
+                <label class="option-toggle-label" for="p3-notif-teams">
+                  <input type="checkbox" id="p3-notif-teams" checked />
+                  <span>Equipos favoritos</span>
+                </label>
+
+                <label class="option-toggle-label" for="p3-notif-ops">
+                  <input type="checkbox" id="p3-notif-ops" checked />
+                  <span>Estado de operaciones</span>
+                </label>
+
+                <label class="option-toggle-label" for="p3-notif-limits">
+                  <input type="checkbox" id="p3-notif-limits" checked />
+                  <span>Alertas de límite</span>
+                </label>
+              </div>
+
+              <button type="button" id="p3-save-notif-btn" class="btn btn-navy btn-block">
+                Guardar preferencias
+              </button>
+
+              <div id="p3-notif-feedback" class="feedback-box" role="status" aria-live="polite" hidden></div>
+            </article>
+          </div>
+
+          <!-- Columna Derecha: Bloque 3 Juego responsable + Asistente preventivo IA -->
+          <div class="wireframe-col">
+            <article class="card card--ai" aria-labelledby="p3-b3-title">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <span class="step-badge" aria-hidden="true">3</span>
+                  <h2 class="card-title" id="p3-b3-title">Juego responsable</h2>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="p3-limit-deposit">Límite de dep. mensual</label>
+                <input
+                  type="number"
+                  id="p3-limit-deposit"
+                  class="input-control"
+                  value="200"
+                  min="10"
+                  step="10"
+                  placeholder="Ej. S/ 200"
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="p3-limit-time">Tiempo máximo de uso</label>
+                <input
+                  type="text"
+                  id="p3-limit-time"
+                  class="input-control"
+                  value="60 min / día"
+                  placeholder="Ej. 60 min / día"
+                />
+              </div>
+
+              <button type="button" id="p3-save-limits-btn" class="btn btn-navy btn-block">
+                Guardar límites
+              </button>
+
+              <div id="p3-limits-feedback" class="feedback-box" role="status" aria-live="polite" hidden></div>
+
+              <!-- Sub-sección: Asistente preventivo IA -->
+              <div class="ai-subsection">
+                <div class="ai-header-row">
+                  <h3 class="ai-title">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#D95300" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    <span>Asistente preventivo IA</span>
+                  </h3>
+                  <span class="ai-badge">Simulación de IA</span>
+                </div>
+
+                <ul class="preventive-bullets">
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Has alcanzado tu límite de uso</span>
+                  </li>
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <button type="button" id="p3-alert-reason-btn" class="text-action-btn" style="min-height: auto; padding: 0;">
+                      Consulta motivo de alerta
+                    </button>
+                  </li>
+                </ul>
+
+                <div id="p3-alert-reason-box" class="feedback-box is-info" role="status" aria-live="polite" hidden></div>
+
+                <button type="button" id="p3-self-exclude-btn" class="btn btn-accent btn-block">
+                  Activar Autoexclusión
+                </button>
+
+                <!-- Confirmación segura de autoexclusión (HCI error prevention) -->
+                <div id="p3-exclude-confirm" class="confirm-drawer" hidden>
+                  <p style="margin: 0 0 0.65rem; font-weight: 600;">
+                    La autoexclusión pausará el acceso a operaciones deportivas durante el periodo que elijas. ¿Deseas confirmar esta medida?
+                  </p>
+                  <div class="btn-row" style="margin-top: 0;">
+                    <button type="button" id="p3-confirm-exclude-btn" class="btn btn-navy">Confirmar autoexclusión</button>
+                    <button type="button" id="p3-cancel-exclude-btn" class="btn btn-outline">Cancelar</button>
+                  </div>
+                </div>
+
+                <div id="p3-exclude-feedback" class="feedback-box is-alert" role="status" aria-live="polite" hidden></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Barra inferior Pantalla 3 -->
+        <footer class="screen-footer-bar" aria-label="Navegación rápida de cuenta">
+          <button type="button" class="footer-link-btn" data-p3-nav="principiante">Inicio</button>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <button type="button" class="footer-link-btn" data-p3-nav="analitico">Mi actividad</button>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <button type="button" class="footer-link-btn" data-p3-nav="ayuda">Ayuda</button>
+        </footer>
+        <div id="p3-footer-drawer" class="footer-info-drawer" role="region" aria-live="polite" hidden></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================================
+         1. NAVEGACIÓN ENTRE LAS 3 PANTALLAS (PRINCIPIANTE, ANALÍTICO, MI CUENTA)
+         ========================================================================= */
+      const tabs = Array.from(document.querySelectorAll(".nav-tab"));
+      const panels = Array.from(document.querySelectorAll(".screen-panel"));
+
+      function switchScreen(screenId) {
+        tabs.forEach((tab) => {
+          const active = tab.dataset.screen === screenId;
+          tab.setAttribute("aria-selected", String(active));
+          tab.tabIndex = active ? 0 : -1;
+        });
+
+        panels.forEach((panel) => {
+          const active = panel.id === "panel-" + screenId;
+          panel.classList.toggle("is-active", active);
+          panel.hidden = !active;
+        });
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => switchScreen(tab.dataset.screen));
+
+        tab.addEventListener("keydown", (e) => {
+          let next = null;
+          if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+          if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+          if (next !== null) {
+            e.preventDefault();
+            tabs[next].focus();
+            switchScreen(tabs[next].dataset.screen);
+          }
+        });
+      });
+
+      function showMessage(el, text, variant = "success") {
+        el.textContent = text;
+        el.classList.remove("is-alert", "is-info");
+        if (variant === "alert") el.classList.add("is-alert");
+        if (variant === "info") el.classList.add("is-info");
+        el.hidden = false;
+      }
+
+      /* =========================================================================
+         2. PANTALLA 1 — USUARIOS PRINCIPIANTES
+         ========================================================================= */
+      const eventsCatalog = [
+        {
+          id: "ev-1",
+          label: "Equipo A vs Equipo B · 20:00",
+          sport: "Fútbol",
+          date: "Hoy",
+          quota: "1.85",
+          conditions: [
+            "Mercado: Resultado final (90 minutos reglamentarios).",
+            "Cuota fija: 1.85 (por cada S/ 10 recibes S/ 18.50 si aciertas).",
+            "Monto de referencia: S/ 10 · Sin cargos adicionales."
+          ]
+        },
+        {
+          id: "ev-2",
+          label: "Club Norte vs Deportivo Este · 21:30",
+          sport: "Fútbol",
+          date: "Hoy",
+          quota: "2.10",
+          conditions: [
+            "Mercado: Ambos equipos anotan.",
+            "Cuota fija: 2.10 (por cada S/ 10 recibes S/ 21.00 si ambos marcan).",
+            "Monto de referencia: S/ 10 · Confirmación única."
+          ]
+        },
+        {
+          id: "ev-3",
+          label: "Quinteto Sur vs Titanes · 19:00",
+          sport: "Baloncesto",
+          date: "Mañana",
+          quota: "1.72",
+          conditions: [
+            "Mercado: Ganador del encuentro (incluye prórroga).",
+            "Cuota fija: 1.72 (por cada S/ 10 recibes S/ 17.20).",
+            "Monto de referencia: S/ 10 · Sin cargos adicionales."
+          ]
+        },
+        {
+          id: "ev-4",
+          label: "R. Vega vs M. Paredes · 16:00",
+          sport: "Tenis",
+          date: "Mañana",
+          quota: "1.95",
+          conditions: [
+            "Mercado: Ganador del partido a 3 sets.",
+            "Cuota fija: 1.95 (por cada S/ 10 recibes S/ 19.50).",
+            "Monto de referencia: S/ 10 · Sin cargos adicionales."
+          ]
+        }
+      ];
+
+      let selectedEvent = eventsCatalog[0];
+      let operationLocked = false;
+
+      const p1SearchInput = document.getElementById("p1-search-input");
+      const p1SportSelect = document.getElementById("p1-sport-select");
+      const p1DateSelect = document.getElementById("p1-date-select");
+      const p1EventList = document.getElementById("p1-event-list");
+      const p1SelectedEventLabel = document.getElementById("p1-selected-event-label");
+      const p1ConditionsList = document.getElementById("p1-conditions-list");
+      const p1ConfirmDrawer = document.getElementById("p1-confirm-drawer");
+      const p1ConfirmText = document.getElementById("p1-confirm-text");
+      const p1OpFeedback = document.getElementById("p1-op-feedback");
+
+      function selectEvent(ev) {
+        selectedEvent = ev;
+        operationLocked = false;
+        p1SelectedEventLabel.textContent = ev.label;
+        p1ConditionsList.innerHTML = ev.conditions.map((c) => `<li>${c}</li>`).join("");
+        p1ConfirmDrawer.hidden = true;
+        p1OpFeedback.hidden = true;
+        renderEventList();
+      }
+
+      function renderEventList() {
+        const query = p1SearchInput.value.trim().toLowerCase();
+        const sport = p1SportSelect.value;
+        const date = p1DateSelect.value;
+
+        const filtered = eventsCatalog.filter((ev) => {
+          const matchText = !query || ev.label.toLowerCase().includes(query) || ev.sport.toLowerCase().includes(query);
+          const matchSport = sport === "Todos" || ev.sport === sport;
+          const matchDate = date === "Todas" || ev.date === date;
+          return matchText && matchSport && matchDate;
+        });
+
+        if (filtered.length === 0) {
+          p1EventList.innerHTML =
+            '<p style="margin: 0.25rem 0; font-size: 0.9rem; color: var(--text-secondary);">No se encontraron eventos con ese filtro. Prueba con otro deporte o fecha.</p>';
+          return;
+        }
+
+        p1EventList.innerHTML = filtered
+          .map((ev) => {
+            const isSelected = ev.id === selectedEvent.id;
+            return `
+              <button
+                type="button"
+                class="event-item ${isSelected ? "is-selected" : ""}"
+                role="option"
+                aria-selected="${isSelected}"
+                data-event-id="${ev.id}"
+              >
+                <span>${ev.label}</span>
+                <span class="event-quota">Cuota ${ev.quota}</span>
+              </button>
+            `;
+          })
+          .join("");
+
+        p1EventList.querySelectorAll(".event-item").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const found = eventsCatalog.find((e) => e.id === btn.dataset.eventId);
+            if (found) selectEvent(found);
+          });
+        });
+      }
+
+      p1SearchInput.addEventListener("input", renderEventList);
+      p1SportSelect.addEventListener("change", renderEventList);
+      p1DateSelect.addEventListener("change", renderEventList);
+
+      // Acordeón Consultar condiciones
+      const p1CondToggle = document.getElementById("p1-conditions-toggle");
+      const p1CondPanel = document.getElementById("p1-conditions-panel");
+      p1CondToggle.addEventListener("click", () => {
+        const expanded = p1CondToggle.getAttribute("aria-expanded") === "true";
+        p1CondToggle.setAttribute("aria-expanded", String(!expanded));
+        p1CondPanel.hidden = expanded;
+      });
+
+      // Revisar datos / Confirmar registro único / Cancelar
+      document.getElementById("p1-review-btn").addEventListener("click", () => {
+        if (operationLocked) {
+          showMessage(
+            p1OpFeedback,
+            `Tu solicitud para "${selectedEvent.label}" ya fue registrada correctamente (prevención de duplicados).`,
+            "info"
+          );
+          return;
+        }
+        p1ConfirmText.textContent = `Resumen: ${selectedEvent.label} · Cuota ${selectedEvent.quota} · Monto S/ 10. ¿Confirmas el registro?`;
+        p1ConfirmDrawer.hidden = false;
+        p1OpFeedback.hidden = true;
+      });
+
+      document.getElementById("p1-final-confirm-btn").addEventListener("click", () => {
+        operationLocked = true;
+        p1ConfirmDrawer.hidden = true;
+        showMessage(
+          p1OpFeedback,
+          `Operación registrada correctamente para "${selectedEvent.label}". Puedes consultarla en Mi cuenta.`,
+          "success"
+        );
+      });
+
+      document.getElementById("p1-close-drawer-btn").addEventListener("click", () => {
+        p1ConfirmDrawer.hidden = true;
+      });
+
+      document.getElementById("p1-cancel-btn").addEventListener("click", () => {
+        operationLocked = false;
+        p1ConfirmDrawer.hidden = true;
+        showMessage(p1OpFeedback, "Operación cancelada. No se realizó ningún cargo.", "alert");
+      });
+
+      // Glosario (3 acordeones)
+      document.querySelectorAll(".glossary-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const panel = document.getElementById(btn.getAttribute("aria-controls"));
+          const expanded = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", String(!expanded));
+          panel.hidden = expanded;
+        });
+      });
+
+      // Asistente educativo IA (Consultar / Desactivar)
+      let p1AiActive = true;
+      const p1AiBody = document.getElementById("p1-ai-body");
+      const p1AiInput = document.getElementById("p1-ai-input");
+      const p1AiAskBtn = document.getElementById("p1-ai-ask-btn");
+      const p1AiToggleBtn = document.getElementById("p1-ai-toggle-btn");
+      const p1AiResponse = document.getElementById("p1-ai-response");
+
+      p1AiToggleBtn.addEventListener("click", () => {
+        p1AiActive = !p1AiActive;
+        p1AiBody.hidden = !p1AiActive;
+        p1AiAskBtn.disabled = !p1AiActive;
+        p1AiToggleBtn.textContent = p1AiActive ? "Desactivar" : "Activar";
+        p1AiToggleBtn.setAttribute("aria-pressed", String(!p1AiActive));
+        if (!p1AiActive) {
+          showMessage(p1AiResponse, "Asistente educativo IA desactivado por el usuario.", "alert");
+        } else {
+          p1AiResponse.hidden = true;
+        }
+      });
+
+      p1AiAskBtn.addEventListener("click", () => {
+        if (!p1AiActive) return;
+        const q = p1AiInput.value.trim().toLowerCase();
+        let reply =
+          "Simulación educativa: una apuesta simple evalúa un solo resultado. Revisa siempre la cuota y las condiciones del mercado antes de confirmar.";
+        if (q.includes("cuota")) {
+          reply =
+            "Simulación educativa: la cuota indica el retorno potencial por cada sol jugado. A menor cuota, mayor probabilidad estimada del resultado.";
+        } else if (q.includes("handicap") || q.includes("hándicap")) {
+          reply =
+            "Simulación educativa: el hándicap suma o resta goles virtuales a un equipo para equilibrar el pronóstico.";
+        } else if (q.includes("combinada")) {
+          reply =
+            "Simulación educativa: una combinada une dos o más selecciones; todas deben cumplirse para obtener el retorno total.";
+        } else if (q.length > 0) {
+          reply = `Simulación educativa sobre "${p1AiInput.value.trim()}": verifica las condiciones del evento en el bloque 2 y mantén tus límites personales activos.`;
+        }
+        showMessage(p1AiResponse, reply, "info");
+      });
+
+      // Barra inferior Pantalla 1
+      const p1FooterDrawer = document.getElementById("p1-footer-drawer");
+      const p1FooterContent = {
+        responsable:
+          "Juego responsable: Betplay Arena promueve decisiones informadas. Nunca apuestes dinero destinado a gastos esenciales.",
+        limites:
+          "Límites personales: puedes definir un tope mensual de depósito y tiempo diario de uso desde la pestaña Mi cuenta.",
+        ayuda:
+          "Centro de ayuda: consulta el Glosario en esta pantalla o utiliza el Asistente educativo IA para resolver dudas sobre términos deportivos."
+      };
+
+      document.querySelectorAll("[data-p1-footer]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.p1Footer;
+          p1FooterDrawer.textContent = p1FooterContent[key];
+          p1FooterDrawer.hidden = false;
+        });
+      });
+
+      /* =========================================================================
+         3. PANTALLA 2 — USUARIOS EXPERIMENTADOS (ANALÍTICO)
+         ========================================================================= */
+      const teamStats = {
+        "Equipo A": { wins: 14, draws: 6, losses: 4 },
+        "Club Norte": { wins: 12, draws: 7, losses: 5 },
+        "Atlético Sur": { wins: 10, draws: 5, losses: 9 },
+        "Equipo B": { wins: 11, draws: 8, losses: 5 },
+        "Deportivo Este": { wins: 9, draws: 9, losses: 6 },
+        "Real Oeste": { wins: 13, draws: 4, losses: 7 }
+      };
+
+      const p2TeamA = document.getElementById("p2-team-a");
+      const p2TeamB = document.getElementById("p2-team-b");
+
+      function updateTeamComparison() {
+        const nameA = p2TeamA.value;
+        const nameB = p2TeamB.value;
+        const statsA = teamStats[nameA];
+        const statsB = teamStats[nameB];
+
+        document.getElementById("p2-legend-a").textContent = nameA;
+        document.getElementById("p2-legend-b").textContent = nameB;
+
+        const maxVal = 20;
+        document.getElementById("val-win-a").textContent = statsA.wins;
+        document.getElementById("bar-win-a").style.height = `${(statsA.wins / maxVal) * 100}%`;
+        document.getElementById("val-win-b").textContent = statsB.wins;
+        document.getElementById("bar-win-b").style.height = `${(statsB.wins / maxVal) * 100}%`;
+
+        document.getElementById("val-draw-a").textContent = statsA.draws;
+        document.getElementById("bar-draw-a").style.height = `${(statsA.draws / maxVal) * 100}%`;
+        document.getElementById("val-draw-b").textContent = statsB.draws;
+        document.getElementById("bar-draw-b").style.height = `${(statsB.draws / maxVal) * 100}%`;
+
+        document.getElementById("val-loss-a").textContent = statsA.losses;
+        document.getElementById("bar-loss-a").style.height = `${(statsA.losses / maxVal) * 100}%`;
+        document.getElementById("val-loss-b").textContent = statsB.losses;
+        document.getElementById("bar-loss-b").style.height = `${(statsB.losses / maxVal) * 100}%`;
+
+        // Actualizar tabla de datos originales
+        const totalA = statsA.wins + statsA.draws + statsA.losses;
+        const totalB = statsB.wins + statsB.draws + statsB.losses;
+        document.getElementById("p2-raw-th-a").textContent = nameA;
+        document.getElementById("p2-raw-th-b").textContent = nameB;
+        document.getElementById("p2-raw-win-a").textContent = `${statsA.wins} (${((statsA.wins / totalA) * 100).toFixed(1)}%)`;
+        document.getElementById("p2-raw-win-b").textContent = `${statsB.wins} (${((statsB.wins / totalB) * 100).toFixed(1)}%)`;
+        document.getElementById("p2-raw-draw-a").textContent = `${statsA.draws} (${((statsA.draws / totalA) * 100).toFixed(1)}%)`;
+        document.getElementById("p2-raw-draw-b").textContent = `${statsB.draws} (${((statsB.draws / totalB) * 100).toFixed(1)}%)`;
+        document.getElementById("p2-raw-loss-a").textContent = `${statsA.losses} (${((statsA.losses / totalA) * 100).toFixed(1)}%)`;
+        document.getElementById("p2-raw-loss-b").textContent = `${statsB.losses} (${((statsB.losses / totalB) * 100).toFixed(1)}%)`;
+      }
+
+      p2TeamA.addEventListener("change", updateTeamComparison);
+      p2TeamB.addEventListener("change", updateTeamComparison);
+
+      // Bloque 2: Revisión de combinadas (Quitar y recálculo de cuota total)
+      const p2ComboRows = Array.from(document.querySelectorAll(".combo-row"));
+      const p2ComboTotal = document.getElementById("p2-combo-total");
+      const p2ComboRestoreBtn = document.getElementById("p2-combo-restore-btn");
+
+      function recalculateCombo() {
+        const visibleRows = p2ComboRows.filter((row) => !row.hidden);
+        if (visibleRows.length === 0) {
+          p2ComboTotal.textContent = "Sin selecciones activas en la combinada.";
+        } else {
+          const totalOdd = visibleRows.reduce((acc, row) => acc * parseFloat(row.dataset.odd), 1);
+          p2ComboTotal.textContent = `Cuota total combinada (${visibleRows.length}): ${totalOdd.toFixed(2)}`;
+        }
+        p2ComboRestoreBtn.hidden = visibleRows.length === p2ComboRows.length;
+      }
+
+      document.querySelectorAll("[data-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const row = document.querySelector(`.combo-row[data-combo-id="${btn.dataset.remove}"]`);
+          if (row) row.hidden = true;
+          recalculateCombo();
+        });
+      });
+
+      p2ComboRestoreBtn.addEventListener("click", () => {
+        p2ComboRows.forEach((row) => {
+          row.hidden = false;
+        });
+        recalculateCombo();
+      });
+
+      // Bloque 3: Asistente estadístico (IA + transparencia de datos + desactivar)
+      let p2AiEnabled = true;
+      const p2AiConsultBtn = document.getElementById("p2-ai-consult-btn");
+      const p2RawDataBtn = document.getElementById("p2-raw-data-btn");
+      const p2RawDataBox = document.getElementById("p2-raw-data-box");
+      const p2AiDisableBtn = document.getElementById("p2-ai-disable-btn");
+      const p2AiSummaryBox = document.getElementById("p2-ai-summary-box");
+
+      p2AiConsultBtn.addEventListener("click", () => {
+        if (!p2AiEnabled) return;
+        const nameA = p2TeamA.value;
+        const nameB = p2TeamB.value;
+        const sA = teamStats[nameA];
+        const sB = teamStats[nameB];
+        showMessage(
+          p2AiSummaryBox,
+          `Simulación estadística: ${nameA} registra ${sA.wins} victorias frente a ${sB.wins} de ${nameB} en sus últimos 24 encuentros. Verifica la tabla original para contrastar frecuencias.`,
+          "info"
+        );
+      });
+
+      p2RawDataBtn.addEventListener("click", () => {
+        const expanded = p2RawDataBtn.getAttribute("aria-expanded") === "true";
+        p2RawDataBtn.setAttribute("aria-expanded", String(!expanded));
+        p2RawDataBox.hidden = expanded;
+      });
+
+      p2AiDisableBtn.addEventListener("click", () => {
+        p2AiEnabled = !p2AiEnabled;
+        p2AiConsultBtn.disabled = !p2AiEnabled;
+        p2AiDisableBtn.textContent = p2AiEnabled ? "Desactivar asistente" : "Activar asistente";
+        p2AiDisableBtn.setAttribute("aria-pressed", String(!p2AiEnabled));
+        if (!p2AiEnabled) {
+          showMessage(
+            p2AiSummaryBox,
+            "Asistente estadístico desactivado. Los datos originales permanecen disponibles.",
+            "alert"
+          );
+        } else {
+          p2AiSummaryBox.hidden = true;
+        }
+      });
+
+      // Bloque 4: Consultar historial
+      const p2HistoryBtn = document.getElementById("p2-history-btn");
+      const p2HistoryPanel = document.getElementById("p2-history-panel");
+      p2HistoryBtn.addEventListener("click", () => {
+        const expanded = p2HistoryBtn.getAttribute("aria-expanded") === "true";
+        p2HistoryBtn.setAttribute("aria-expanded", String(!expanded));
+        p2HistoryPanel.hidden = expanded;
+      });
+
+      /* =========================================================================
+         4. PANTALLA 3 — USUARIOS MÓVILES (MI CUENTA)
+         ========================================================================= */
+      // Bloque 1: Ver movimientos
+      const p3MovementsBtn = document.getElementById("p3-movements-btn");
+      const p3MovementsPanel = document.getElementById("p3-movements-panel");
+      p3MovementsBtn.addEventListener("click", () => {
+        const expanded = p3MovementsBtn.getAttribute("aria-expanded") === "true";
+        p3MovementsBtn.setAttribute("aria-expanded", String(!expanded));
+        p3MovementsPanel.hidden = expanded;
+      });
+
+      // Bloque 2: Guardar preferencias de notificaciones
+      const p3NotifFeedback = document.getElementById("p3-notif-feedback");
+      document.getElementById("p3-save-notif-btn").addEventListener("click", () => {
+        const active = [];
+        if (document.getElementById("p3-notif-teams").checked) active.push("Equipos favoritos");
+        if (document.getElementById("p3-notif-ops").checked) active.push("Estado de operaciones");
+        if (document.getElementById("p3-notif-limits").checked) active.push("Alertas de límite");
+
+        showMessage(
+          p3NotifFeedback,
+          active.length > 0
+            ? `Preferencias guardadas: ${active.join(", ")}.`
+            : "Preferencias guardadas: todas las notificaciones pausadas.",
+          "success"
+        );
+      });
+
+      // Bloque 3: Juego responsable y Asistente preventivo IA
+      const p3LimitsFeedback = document.getElementById("p3-limits-feedback");
+      document.getElementById("p3-save-limits-btn").addEventListener("click", () => {
+        const dep = document.getElementById("p3-limit-deposit").value.trim() || "Sin definir";
+        const time = document.getElementById("p3-limit-time").value.trim() || "Sin definir";
+        showMessage(
+          p3LimitsFeedback,
+          `Límites actualizados: depósito mensual S/ ${dep} · tiempo máximo ${time}.`,
+          "success"
+        );
+      });
+
+      const p3AlertReasonBox = document.getElementById("p3-alert-reason-box");
+      document.getElementById("p3-alert-reason-btn").addEventListener("click", () => {
+        const timeLimit = document.getElementById("p3-limit-time").value.trim() || "60 min / día";
+        showMessage(
+          p3AlertReasonBox,
+          `Motivo de alerta (IA preventiva): tu sesión continua alcanzó el umbral configurado (${timeLimit}). Se sugiere realizar una pausa activa.`,
+          "info"
+        );
+      });
+
+      const p3ExcludeConfirm = document.getElementById("p3-exclude-confirm");
+      const p3ExcludeFeedback = document.getElementById("p3-exclude-feedback");
+
+      document.getElementById("p3-self-exclude-btn").addEventListener("click", () => {
+        p3ExcludeConfirm.hidden = false;
+        p3ExcludeFeedback.hidden = true;
+      });
+
+      document.getElementById("p3-confirm-exclude-btn").addEventListener("click", () => {
+        p3ExcludeConfirm.hidden = true;
+        showMessage(
+          p3ExcludeFeedback,
+          "Autoexclusión preventiva activada por el usuario. Las operaciones quedan bloqueadas temporalmente.",
+          "alert"
+        );
+      });
+
+      document.getElementById("p3-cancel-exclude-btn").addEventListener("click", () => {
+        p3ExcludeConfirm.hidden = true;
+        showMessage(
+          p3ExcludeFeedback,
+          "Solicitud de autoexclusión cancelada. Tus límites actuales siguen vigentes.",
+          "info"
+        );
+      });
+
+      // Barra inferior Pantalla 3 (Inicio · Mi actividad · Ayuda)
+      const p3FooterDrawer = document.getElementById("p3-footer-drawer");
+      document.querySelectorAll("[data-p3-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.p3Nav;
+          if (target === "principiante") {
+            switchScreen("principiante");
+          } else if (target === "analitico") {
+            switchScreen("analitico");
+          } else {
+            p3FooterDrawer.textContent =
+              "Ayuda y soporte: puedes modificar tus límites de depósito y tiempo en el bloque 3 o activar una pausa voluntaria en cualquier momento.";
+            p3FooterDrawer.hidden = false;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
